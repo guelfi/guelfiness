@@ -1,0 +1,18 @@
+services:
+  guelfiness-website:
+    image: ${IMAGE_WEBSITE:?digest obrigatorio}
+    container_name: guelfiness-website
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- -T 5 http://127.0.0.1/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - projetos-net
+
+networks:
+  projetos-net:
+    external: true
+    name: www_projetos-net

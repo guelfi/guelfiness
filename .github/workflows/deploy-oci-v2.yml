@@ -1,0 +1,52 @@
+name: Deploy OCI (GHCR + ARM64 + Trivy — v2 Piloto)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation_value:
+        description: 'Digite YES para confirmar'
+        type: string
+        required: true
+        default: 'YES'
+      dry_run:
+        description: 'Se true, executa apenas build ARM64 + Trivy sem publicar nem tocar a OCI'
+        type: boolean
+        required: false
+        default: true
+      rollback_only:
+        description: 'Se true, executa rollback para o digest anterior na OCI'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    uses: guelfi/oci-workflows/.github/workflows/deploy-compose.yml@b333bb1c677322dfd4e28f28015090d03c873794 # v1
+    with:
+      project_name: guelfiness
+      platform: linux/arm64
+      require_confirmation: true
+      confirmation_value: ${{ inputs.confirmation_value }}
+      dry_run: ${{ inputs.dry_run }}
+      rollback_only: ${{ inputs.rollback_only }}
+      smoke_urls_json: '["https://www.guelfi.com.br","https://guelfi.com.br"]'
+      services_json: >-
+        [
+          {
+            "env_var": "IMAGE_WEBSITE",
+            "image": "ghcr.io/guelfi/guelfiness-website",
+            "context": ".",
+            "dockerfile": "Dockerfile",
+            "target": "",
+            "build_args": []
+          }
+        ]
+    secrets:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}

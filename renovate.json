@@ -1,27 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "timezone": "America/Sao_Paulo",
-  "schedule": ["after 05:00 and before 09:00 on tuesday"],
-  "labels": ["dependencies", "security"],
-  "prConcurrentLimit": 3,
-  "pinDigests": true,
-  "docker": {
-    "pinDigests": true
-  },
-  "github-actions": {
-    "pinDigests": true
-  },
-  "packageRules": [
-    {
-      "matchManagers": ["dockerfile", "docker-compose"],
-      "matchUpdateTypes": ["digest", "patch", "minor"],
-      "groupName": "docker base images (digests e minor/patch)",
-      "automerge": false
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "groupName": "github actions (pinned SHAs)",
-      "automerge": false
-    }
+  "extends": [
+    "github>guelfi/oci-workflows//renovate-preset.json"
   ]
 }
