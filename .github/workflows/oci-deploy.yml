@@ -124,7 +124,7 @@ jobs:
             set -e
             CONTAINER_NAME="guelfiness-website"
             for i in 1 2 3; do
-              code=$(sudo docker exec $CONTAINER_NAME wget -qO- -T 5 -S http://localhost/ 2>&1 | grep -m1 "HTTP/" | awk '{print $2}' || echo "000")
+              code=$(sudo docker exec $CONTAINER_NAME wget -qO- -T 5 -S http://127.0.0.1/ 2>&1 | grep -m1 "HTTP/" | awk '{print $2}' || echo "000")
               echo "Teste local (tentativa $i): HTTP $code"
               if [ "$code" = "200" ]; then
                 echo "Health check local OK"
