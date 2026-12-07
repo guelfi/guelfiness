@@ -312,7 +312,7 @@
       var open = expMore.classList.toggle('open');
       expToggle.textContent = open
         ? 'Ocultar trajetória completa'
-        : 'Ver trajetória completa (1995 — 2013)';
+        : 'Ver trajetória completa (1990 — 2013)';
     });
   }
 
