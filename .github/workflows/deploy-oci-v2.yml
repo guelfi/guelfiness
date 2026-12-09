@@ -1,6 +1,8 @@
 name: Deploy OCI (GHCR + ARM64 + Trivy — v2 Piloto)
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       confirmation_value:
@@ -29,10 +31,10 @@ jobs:
     with:
       project_name: guelfiness
       platform: linux/arm64
-      require_confirmation: true
-      confirmation_value: ${{ inputs.confirmation_value }}
-      dry_run: ${{ inputs.dry_run }}
-      rollback_only: ${{ inputs.rollback_only }}
+      require_confirmation: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false && inputs.rollback_only == false }}
+      confirmation_value: ${{ inputs.confirmation_value || '' }}
+      dry_run: ${{ inputs.dry_run || false }}
+      rollback_only: ${{ inputs.rollback_only || false }}
       smoke_urls_json: '["https://www.guelfi.com.br","https://guelfi.com.br"]'
       services_json: >-
         [
