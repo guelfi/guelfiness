@@ -708,6 +708,8 @@ nav.main-nav a.current { color: var(--accent); font-weight: 700; border-color: v
 .contact-list .c-sub { display: block; font-weight: 400; font-size: 0.8rem; color: var(--text-faint); }
 
 .contact-card {
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-raised);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -718,21 +720,26 @@ nav.main-nav a.current { color: var(--accent); font-weight: 700; border-color: v
 .contact-card p { font-size: 0.94rem; }
 .avail-badge {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
+  max-width: 100%;
+  min-height: calc(1.45em + 14px);
   font-family: "JetBrains Mono", monospace;
   font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1.45;
   color: var(--success);
   background: color-mix(in srgb, var(--success) 15%, transparent);
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
   margin-bottom: 18px;
 }
 .avail-badge::before {
   content: "";
+  flex-shrink: 0;
   width: 7px;
   height: 7px;
+  margin-top: 0.48em;
   border-radius: 50%;
   background: var(--success);
   box-shadow: 0 0 6px 1px var(--success);
@@ -746,18 +753,33 @@ nav.main-nav a.current { color: var(--accent); font-weight: 700; border-color: v
    continuo (como as mensagens rotativas no rodapé do allugme.online).
    O texto em si é digitado via JS (timing aleatório por caractere,
    pra parecer digitação humana de verdade — steps() do CSS é sempre
-   perfeitamente uniforme, então trocamos). Aqui só o cursor pisca. */
+   perfeitamente uniforme, então trocamos). O cursor fica no ::after
+   para acompanhar o último caractere mesmo quando o texto quebra em 2 linhas. */
 .avail-typed {
+  display: inline;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.avail-typed::after {
+  content: "";
   display: inline-block;
-  white-space: nowrap;
-  vertical-align: bottom;
-  border-right: 2px solid currentColor;
-  min-height: 1em;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
   animation: avail-caret 0.8s step-end infinite;
 }
 @keyframes avail-caret {
-  0%, 100% { border-color: currentColor; }
-  50% { border-color: transparent; }
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@media (max-width: 1120px) {
+  .avail-badge {
+    border-radius: 14px;
+    min-height: calc(1.45em * 2 + 14px);
+  }
 }
 
 footer.site-footer {
@@ -815,4 +837,6 @@ footer.site-footer a:hover { color: var(--accent); }
   section { padding: 24px 0 64px; }
   .hero { padding-top: 7px; }
   .role-break { display: block; }
+  .contact-card { padding: 24px 20px; }
+  .avail-badge { font-size: 0.74rem; padding: 7px 11px; }
 }

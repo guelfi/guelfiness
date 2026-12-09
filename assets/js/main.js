@@ -319,38 +319,50 @@
   // ---------------- Efeito de digitação humana (badge Contato) ----------------
   // Timing aleatório por caractere (não steps() uniforme do CSS) pra
   // parecer alguém digitando de verdade, com pausas maiores nos espaços.
+  // Em telas <= 1120px quebra explicitamente antes de "projetos" para evitar
+  // estouro horizontal no celular e em cards mais estreitos.
   (function () {
     var el = document.getElementById('availTyped');
     if (!el) return;
-    var fullText = el.textContent;
+    var singleLineText = el.textContent.replace(/\s+/g, ' ').trim();
+    var twoLineText = singleLineText.replace(/\s+projetos\b/i, '\nprojetos');
+    var mqTwoLines = window.matchMedia('(max-width: 1120px)');
     el.textContent = '';
+
+    function getTargetText() {
+      return mqTwoLines.matches ? twoLineText : singleLineText;
+    }
 
     function rand(min, max) { return min + Math.random() * (max - min); }
 
     function typeLoop() {
       var i = 0;
+      var fullText = getTargetText();
       function typeChar() {
+        fullText = getTargetText();
         if (i < fullText.length) {
           i++;
           el.textContent = fullText.slice(0, i);
           var justTyped = fullText[i - 1];
           var delay = rand(55, 135);
-          if (justTyped === ' ') delay += rand(70, 160);
+          if (justTyped === ' ' || justTyped === '\n') delay += rand(70, 160);
           else if (Math.random() < 0.08) delay += rand(120, 260); // hesitação ocasional
           setTimeout(typeChar, delay);
         } else {
-          setTimeout(deleteLoop, 2700); // segura o texto completo antes de apagar
+          setTimeout(function () { deleteLoop(fullText); }, 2700); // segura o texto completo antes de apagar
         }
       }
       typeChar();
     }
 
-    function deleteLoop() {
+    function deleteLoop(fullText) {
       var i = fullText.length;
       function delChar() {
+        var target = getTargetText();
+        if (i > target.length) i = target.length;
         if (i > 0) {
           i--;
-          el.textContent = fullText.slice(0, i);
+          el.textContent = target.slice(0, i);
           setTimeout(delChar, rand(22, 48));
         } else {
           setTimeout(typeLoop, 550); // pausa vazia antes de recomeçar
