@@ -1,0 +1,10 @@
+# Identidade do projeto para ai-memory (Claude, Codex, Cursor, Antigravity, Devin…).
+# Cada projeto grava somente no próprio contexto. Não contém segredos.
+
+workspace = "default"
+project = "guelfi-guelfiness"
+project_strategy = "repo-root"
+drop_subagent_captures = "true"
+
+[capture]
+ignore_paths = [".env", ".env.*", "**/.env", "**/.env.*", "**/*.pem", "**/oci-key*", "**/credentials*", "**/*secret*", "segredos/**"]
