@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e14'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='800' fill='%233fd3c6' text-anchor='middle'%3EMG%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=25" />
+<link rel="stylesheet" href="assets/css/style.css?v=26" />
 <script>
   /* aplica o tema salvo antes do primeiro paint, evita flash */
   (function () {
@@ -72,7 +72,7 @@
         <p class="lead">+35 anos transformando necessidades de negócio em software, do MS-DOS a era da IA.</p>
         <div class="hero-actions">
           <a href="#projetos" class="btn btn-primary">Ver projetos</a>
-          <a href="assets/cv/Marco-Guelfi-CV2026.pdf?v=10" class="btn btn-outline" download>Baixar currículo</a>
+          <a href="assets/cv/Marco-Guelfi-CV2026.pdf?v=11" class="btn btn-outline" download>Baixar currículo</a>
         </div>
         <div class="hero-socials">
           <a class="social-btn" href="https://www.linkedin.com/in/mguelfi/" target="_blank" rel="noopener" aria-label="LinkedIn">
@@ -374,31 +374,56 @@
     <div class="container">
       <div class="section-head reveal">
         <div class="eyebrow">Comunidade</div>
-        <h2>Contribuição Open Source</h2>
+        <h2>Contribuições Open Source</h2>
         <p>Além de manter meus próprios projetos, contribuo com ferramentas open source de terceiros quando encontro um problema real.</p>
       </div>
 
-      <div class="oss-card-glow reveal">
-      <div class="oss-card">
-        <div class="oss-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.55 2.36 1.11 2.93.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-        </div>
-        <div>
-          <h3>Carcará Code — fix de compatibilidade no Linux/GNOME</h3>
-          <div class="oss-meta">PR enviada e aceita pelo mantenedor original (<a href="https://github.com/Yg0rAndrade/carcara-code" target="_blank" rel="noopener" class="mono">Yg0rAndrade/carcara-code</a>) — IDE minimalista para Claude Code</div>
-          <p>Identifiquei e corrigi um bug real de agrupamento de ícones no GNOME Shell moderno: o WM_CLASS da janela era comparado em Latin-1 contra o StartupWMClass do <code class="mono">.desktop</code> lido em UTF-8, então nomes acentuados como "Carcará Code" nunca batiam — o app abria, mas com um ícone solto e genérico na dock, sem mesclar com o ícone fixado.</p>
-          <div class="commit-box">
-            <div class="commit-title">fix(linux): app_id ASCII evita ícone solto na dock do GNOME</div>
-            electron/platform.cjs — nova coluna <span class="mono">appId</span> na tabela de plataformas (ASCII sem espaço só no Linux) + <span class="mono">appIdFor()</span><br/>
-            main.js — <span class="mono">app.setName()</span> passa a usar o app_id específico da plataforma<br/>
-            package.json — <span class="mono">desktopName</span>, <span class="mono">linux.executableName</span> e <span class="mono">linux.syncDesktopName</span> para o electron-builder
+      <div class="oss-stack">
+        <div class="oss-card-glow reveal">
+        <div class="oss-card">
+          <div class="oss-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.55 2.36 1.11 2.93.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
           </div>
-          <div class="oss-links">
-            <a class="btn btn-sm btn-primary" href="https://github.com/guelfi/carcara-code/commit/e9c69955d8a4d543745e5c397872c7c769e5b904" target="_blank" rel="noopener">Ver commit</a>
-            <a class="btn btn-sm btn-outline" href="https://github.com/guelfi/carcara-code" target="_blank" rel="noopener">Meu fork</a>
+          <div>
+            <h3>Phonebox (+16k estrelas) — mídia do celular no Windows/Linux, fonte por widget e i18n</h3>
+            <div class="oss-meta">PR #1572 aceita e mesclada pelo mantenedor (<a href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener" class="mono">ersinkoc/phonebox</a>) — painel de mesa e touch control deck para Android/Windows/Linux/macOS</div>
+            <p>Implementei o acesso às configurações de mídia do celular no Android também para usuários Windows, Linux e modo offline, adicionei a seleção de fonte por widget no <em>Now playing</em> (<code class="mono">auto</code>, <code class="mono">auto-phone</code>, <code class="mono">phone</code>, <code class="mono">pc</code>) com traduções para 24 variantes de idioma, persisti a escolha do switch e cobri o fluxo com testes automatizados de UI.</p>
+            <div class="commit-box">
+              <div class="commit-title">PR #1572 (closes #1571) — 10 arquivos (+616 / -187) · Kotlin, JavaScript, i18n e testes UI</div>
+              BridgeActivity.kt &amp; MainActivity.kt — modo <span class="mono">mediaOnly</span> expondo mídia local no Android para agentes Windows/Linux<br/>
+              widgets/basic.js, main.js &amp; locale-zz-media-source.js — opção <span class="mono">source</span> por widget + i18n em 24 idiomas + persistência<br/>
+              tools/ui-tests/phone-media.spec.js &amp; bridge-overview.spec.js — cobertura automatizada de ponta a ponta
+            </div>
+            <div class="oss-links">
+              <a class="btn btn-sm btn-primary" href="https://github.com/ersinkoc/phonebox/pull/1572" target="_blank" rel="noopener">Ver PR #1572</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/guelfi/phonebox" target="_blank" rel="noopener">Meu fork</a>
+            </div>
           </div>
         </div>
-      </div>
+        </div>
+
+        <div class="oss-card-glow reveal">
+        <div class="oss-card">
+          <div class="oss-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.55 2.36 1.11 2.93.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          </div>
+          <div>
+            <h3>Carcará Code — fix de compatibilidade no Linux/GNOME</h3>
+            <div class="oss-meta">PR enviada e aceita pelo mantenedor original (<a href="https://github.com/Yg0rAndrade/carcara-code" target="_blank" rel="noopener" class="mono">Yg0rAndrade/carcara-code</a>) — IDE minimalista para Claude Code</div>
+            <p>Identifiquei e corrigi um bug real de agrupamento de ícones no GNOME Shell moderno: o WM_CLASS da janela era comparado em Latin-1 contra o StartupWMClass do <code class="mono">.desktop</code> lido em UTF-8, então nomes acentuados como "Carcará Code" nunca batiam — o app abria, mas com um ícone solto e genérico na dock, sem mesclar com o ícone fixado.</p>
+            <div class="commit-box">
+              <div class="commit-title">fix(linux): app_id ASCII evita ícone solto na dock do GNOME</div>
+              electron/platform.cjs — nova coluna <span class="mono">appId</span> na tabela de plataformas (ASCII sem espaço só no Linux) + <span class="mono">appIdFor()</span><br/>
+              main.js — <span class="mono">app.setName()</span> passa a usar o app_id específico da plataforma<br/>
+              package.json — <span class="mono">desktopName</span>, <span class="mono">linux.executableName</span> e <span class="mono">linux.syncDesktopName</span> para o electron-builder
+            </div>
+            <div class="oss-links">
+              <a class="btn btn-sm btn-primary" href="https://github.com/guelfi/carcara-code/commit/e9c69955d8a4d543745e5c397872c7c769e5b904" target="_blank" rel="noopener">Ver commit</a>
+              <a class="btn btn-sm btn-outline" href="https://github.com/guelfi/carcara-code" target="_blank" rel="noopener">Meu fork</a>
+            </div>
+          </div>
+        </div>
+        </div>
       </div>
     </div>
   </section>
@@ -617,7 +642,7 @@
         <div class="avail-badge"><span class="avail-typed" id="availTyped">Disponibilidade imediata para novos projetos e desafios</span></div>
         <h3>Vamos construir algo juntos</h3>
         <a href="mailto:guelfi@msn.com" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:8px;">Enviar e-mail</a>
-        <a href="assets/cv/Marco-Guelfi-CV2026.pdf?v=10" class="btn btn-outline" style="width:100%; justify-content:center; margin-top:10px;" download>Baixar currículo em PDF</a>
+        <a href="assets/cv/Marco-Guelfi-CV2026.pdf?v=11" class="btn btn-outline" style="width:100%; justify-content:center; margin-top:10px;" download>Baixar currículo em PDF</a>
       </div>
     </div>
   </section>
