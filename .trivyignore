@@ -1,7 +1,7 @@
-# CVE-2026-38754 — busybox DoS via heap overflow (HIGH): afeta busybox, busybox-binsh e ssl_client.
-# Fix publicado (1.37.0-r33+) no Alpine v3.24 x86_64, mas NAO na repo aarch64 (APKINDEX aarch64
-# ainda em 1.37.0-r32 em 17/12/2026) — builds arm64 nao conseguem instalar a correcao ainda.
-# Risco real: baixo — a imagem serve nginx estatico; applets busybox nao processam input externo
-# em runtime. Remover esta entrada quando a repo aarch64 publicar >= 1.37.0-r33.
+# Busybox em Alpine v3.24 aarch64 — repo arm64 atrasada vs x86_64.
+# APKINDEX aarch64 em 1.37.0-r32 (17/12/2026); x86_64 ja tem 1.37.0-r35.
+# Risco real: baixo — imagem serve nginx estatico; applets busybox (wget, sh) nao
+# processam input externo em runtime. Remover quando aarch64 publicar >= 1.37.0-r35.
 # Revisao: 2026-01-14.
-CVE-2026-38754
+CVE-2026-38754    # DoS heap overflow (fix: r33)
+CVE-2026-124747   # heap buffer overflow no wget FTP resume (fix: r35)
