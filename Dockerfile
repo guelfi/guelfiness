@@ -2,7 +2,7 @@ FROM nginx:1.30.8-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f
 
 # Preserva a configuração oficial do nginx (/etc/nginx/conf.d/default.conf) caso apk upgrade atualize o pacote nginx do Alpine
 # Mude APK_REFRESH para forçar novo apk upgrade quando o cache de build segurar pacotes vulneráveis
-ARG APK_REFRESH=2026-12-17
+ARG APK_REFRESH=2026-12-21
 RUN echo "apk refresh: ${APK_REFRESH}" \
     && cp -a /etc/nginx /tmp/nginx-orig \
     && apk upgrade --no-cache \
