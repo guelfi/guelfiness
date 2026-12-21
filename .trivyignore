@@ -1,7 +1,4 @@
-# Busybox em Alpine v3.24 aarch64 — repo arm64 atrasada vs x86_64.
-# APKINDEX aarch64 em 1.37.0-r32 (17/12/2026); x86_64 ja tem 1.37.0-r35.
-# Risco real: baixo — imagem serve nginx estatico; applets busybox (wget, sh) nao
-# processam input externo em runtime. Remover quando aarch64 publicar >= 1.37.0-r35.
-# Revisao: 2026-01-14.
-CVE-2026-38754    # DoS heap overflow (fix: r33)
-CVE-2026-124747   # heap buffer overflow no wget FTP resume (fix: r35)
+# Excecoes de busybox removidas em 21/12/2026.
+# Alpine v3.24 aarch64 ja publica busybox 1.37.0-r35, que corrige
+# CVE-2026-38754 e CVE-2026-124747. O build precisa de apk upgrade
+# com APK_REFRESH atualizado para instalar o pacote novo.
